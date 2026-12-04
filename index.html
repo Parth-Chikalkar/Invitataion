@@ -1384,7 +1384,6 @@
     <div id="rl"></div>
     <div id="th"><span id="fg">👆</span></div>
     <div id="cd">—</div>
-    <button class="bt" id="ac">Add to calendar</button>
   </section>
 
   <section id="rg">
@@ -1434,7 +1433,7 @@
       <p id="lc-note">Ring Ceremony begins at 6:40 PM · 22 December 2026</p>
     </div>
     <div id="lc-acts" class="rv">
-      <a class="bt" id="dr" href="https://share.google/SELYObxs7gkK9osHe" target="_blank" rel="noopener">Get directions</a>
+      <a class="bt" id="dr" href="https://www.google.com/maps/dir//maharani+lawn,+240%2FB,+General+Thorat+Marg,+E+Ward,+Tarabai+Park,+Kolhapur,+Maharashtra+416003/@16.8525824,74.6029056,6595m/data=!3m1!1e3!4m8!4m7!1m0!1m5!1m1!1s0x3bc10042bee1755f:0xb57a0a819687021e!2m2!1d74.2422006!2d16.7113821?hl=en-GB&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Get directions</a>
       <button class="bt l" id="sh">Share invite</button>
     </div>
   </section>
@@ -1462,7 +1461,7 @@
       day: 'Tuesday',
       time: 'Ring Ceremony: 6:40 PM onwards',
       venue: 'Maharani Lawns, Tarabai Park, Kolhapur',
-      maps: 'https://share.google/SELYObxs7gkK9osHe'
+      maps: 'https://www.google.com/maps/dir//maharani+lawn,+240%2FB,+General+Thorat+Marg,+E+Ward,+Tarabai+Park,+Kolhapur,+Maharashtra+416003/@16.8525824,74.6029056,6595m/data=!3m1!1e3!4m8!4m7!1m0!1m5!1m1!1s0x3bc10042bee1755f:0xb57a0a819687021e!2m2!1d74.2422006!2d16.7113821?hl=en-GB&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D'
     };
     const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], T = (s, t) => $(s).textContent = t, sleep = ms => new Promise(r => setTimeout(r, ms));
     /* ---- render traditional Indian botanical art once (Pink Lotus & Indian Daisy primary, balanced Marigold) ---- */
@@ -1744,10 +1743,9 @@
     th.addEventListener('pointerdown', e => { drag = 1; y0 = e.clientY; b0 = p; try { th.setPointerCapture(e.pointerId) } catch (err) { } });
     th.addEventListener('pointermove', e => { if (drag) setP(b0 + (e.clientY - y0) / 220) });
     th.addEventListener('pointerup', e => { drag = 0; Math.abs(e.clientY - y0) < 6 ? setP(1, 1) : setP(p > .45 ? 1 : 0, 1) });
-    /* ---- countdown + calendar ---- */
+    /* ---- countdown ---- */
     const updCd = () => { let s = Math.max(0, (d - Date.now()) / 1000 | 0); T('#cd', `${s / 86400 | 0}d · ${s / 3600 % 24 | 0}h · ${s / 60 % 60 | 0}m · ${s % 60}s`) };
     updCd(); setInterval(updCd, 1000);
-    $('#ac').onclick = () => { const f = x => x.toISOString().replace(/[-:]|\.\d+/g, ''); const ics = `BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:${CF.tag} - ${CF.b} & ${CF.g} Ring Ceremony\nDTSTART:${f(d)}\nDTEND:${f(new Date(+d + 10800000))}\nLOCATION:${CF.venue}\nEND:VEVENT\nEND:VCALENDAR`; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'abhirup-engagement.ics'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000) };
   </script>
 </body>
 
